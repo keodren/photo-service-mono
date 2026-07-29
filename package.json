@@ -23,7 +23,12 @@
     }
   },
   "workspaces": [
-    "apps/*",
+    "workers/*",
     "packages/*"
-  ]
+  ],
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true,
+    "sharp": true
+  }
 }
