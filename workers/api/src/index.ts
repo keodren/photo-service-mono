@@ -13,6 +13,8 @@
  * Test POST request using the following command from PowerShell (change the data): 
  * Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8787/images -Headers @{"Content-Type"="application/json"} -Body '{ "id": 4, "url": "https://example.com/some_image.png", "author": "Lia Michelle" }'
  * And for now, it will not save anything. It will remain in memory until the worked is restarted.
+ * 
+ * fake update
  */
 
 import { AutoRouter, IRequest } from 'itty-router';
