@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "photo-service",
+	"name": "photo-service-mono-api",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-07-12",
 	"observability": {
@@ -17,8 +17,8 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "photo-service",
-			"database_id": "d56e4814-16a1-4e8d-a7f8-dcece7a59fca"
+			"database_name": "photo-service-mono",
+			"database_id": "784f62ed-3f78-478d-b2de-6ac8762a1bec"
 		}
 	]
 	/**
