@@ -18,7 +18,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       # We run npm install at the root so Turborepo/Workspaces link correctly
       - name: Install Dependencies
