@@ -19,6 +19,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
+      
+      - name: Upgrade npm to match Turborepo requirement
+        run: npm install -g npm@12.0.1
 
       # We run npm install at the root so Turborepo/Workspaces link correctly
       - name: Install Dependencies
