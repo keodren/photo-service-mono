@@ -14,7 +14,7 @@
  * Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8787/images -Headers @{"Content-Type"="application/json"} -Body '{ "id": 4, "url": "https://example.com/some_image.png", "author": "Lia Michelle" }'
  * And for now, it will not save anything. It will remain in memory until the worked is restarted.
  * 
- * fake update # 2
+ * fake update # 3
  */
 
 import { AutoRouter, IRequest } from 'itty-router';
