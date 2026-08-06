@@ -1,0 +1,36 @@
+name: Deploy Auth Worker - photo-service-mono
+
+on:
+  push:
+    branches:
+      - main
+    # This ensures the pipeline ONLY runs when the AUTH folder changes
+    paths:
+      - 'workers/auth/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24' 
+
+      - name: Upgrade npm to match Turborepo requirement
+        run: npm install -g npm@12.0.1
+
+      # We run npm install at the root so Turborepo/Workspaces link correctly
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          # This tells Wrangler to execute from inside the AUTH worker directory
+          workingDirectory: 'workers/auth'
