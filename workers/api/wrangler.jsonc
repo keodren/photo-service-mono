@@ -20,7 +20,7 @@
 			"database_name": "photo-service-mono",
 			"database_id": "784f62ed-3f78-478d-b2de-6ac8762a1bec"
 		}
-	]
+	],
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
@@ -48,5 +48,10 @@
 	 * Service Bindings (communicate between multiple Workers)
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
 	 */
-	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+	"services": [
+		{
+			"binding": "AUTH_SERVICE",
+			"service": "photo-service-mono-auth"
+		}
+	]
 }

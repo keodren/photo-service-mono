@@ -17,17 +17,32 @@
  * fake update # 3
  */
 
-import { AutoRouter, IRequest } from 'itty-router';
+import { AutoRouter, IRequest, error } from 'itty-router';
 import getImages from './handlers/get_images';
 import getSingleImage from './handlers/get_single_image';
 import createImage from './handlers/create_image';
 import { Env } from './env';
 
+// 0. Define the Authentication Middleware
+const authMiddleware = async (request: IRequest, env: Env) => {
+	// Send a clone of the user's request directly to the private Auth Worker
+	const authResponse = await env.AUTH_SERVICE.fetch(request.clone());
+
+	// If the Auth worker rejects it, bounce the user immediately 
+	if (!authResponse.ok) {
+		// You can use itty-router's built-in error helper for clean JSON responses
+		return error(401, "Unauthorized: Invalid API Key");
+	}
+	// If we return nothing, itty-router automatically moves on to the actual handler!
+};
+
 // 1. Initialize the modern AutoRouter
 const router = AutoRouter<IRequest, [Env]>();
 
 // 2. Define your routes
-router.get('/images', getImages)
+// By putting `.all('*', authMiddleware)` first, we protect EVERY route below it
+router.all('*', authMiddleware)
+	  .get('/images', getImages)
       .get('/images/:id', getSingleImage)
       .post('/images', createImage);
 
