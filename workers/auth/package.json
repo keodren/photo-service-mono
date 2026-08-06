@@ -1,5 +1,5 @@
 {
-  "name": "auth",
+  "name": "photo-service-mono-auth",
   "version": "0.0.0",
   "private": true,
   "scripts": {
